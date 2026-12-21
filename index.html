@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculate Average Percentage</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}
+label{display:block;margin-top:16px;font-weight:bold}
+input{width:100%;padding:10px;margin-top:6px;box-sizing:border-box}
+button{margin-top:20px;padding:12px 24px;background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:16px}
+#result{margin-top:24px;font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>Calculate Average Percentage</h1>
+<p>Find the mean of a set of percentages, such as test scores or monthly rates. For more detail and worked examples, try this <a href="https://percentagedecreasecalculator.com/average-percentage-calculator/">average percentage calculator</a> online.</p>
+<p>Formula: average percentage = sum of percentages / number of percentages. For example, 80, 90 and 70 add to 240, and 240 / 3 = 80%.</p>
+<label for="values">Percentages (comma-separated)</label>
+<input type="text" id="values" placeholder="e.g. 80, 90, 70">
+<button type="button" onclick="calculate()">Calculate</button>
+<div id="result" aria-live="polite"></div>
+<script>
+function calculate(){
+  var parts=document.getElementById('values').value.split(',');
+  var numbers=[];
+  for(var i=0;i<parts.length;i++){
+    var n=parseFloat(parts[i].replace('%','').trim());
+    if(!isNaN(n)){numbers.push(n);}
+  }
+  var out=document.getElementById('result');
+  if(numbers.length===0){out.textContent='Please enter at least one percentage, separated by commas.';return;}
+  var sum=0;
+  for(var j=0;j<numbers.length;j++){sum+=numbers[j];}
+  var average=sum/numbers.length;
+  out.textContent='Average percentage = '+average.toFixed(2)+'%';
+}
+</script>
+</body>
+</html>
